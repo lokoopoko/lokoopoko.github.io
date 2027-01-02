@@ -86,6 +86,14 @@ const api = {
         return [h0, h1];
     },
 
+    wireAll(lo, hi, dlo, dhi, g0lo, g0hi, stackSize) {
+        const setupRet = api.setup(lo, hi);
+        const readRet = api.readU32(dlo, dhi, 4);
+        const armRet = api.armPivot(g0lo, g0hi);
+        const cx = api.makeCtx(stackSize);
+        return [setupRet, readRet, armRet, cx];
+    },
+
     readU32(lo, hi, count) {
         if (count < 1 || count * 4 > 0x30) throw new Error("count out of range");
         const dv = view(lo >>> 0, hi >>> 0);
